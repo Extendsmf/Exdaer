@@ -56,14 +56,14 @@ class TelemetryServer(telemetry_pb2_grpc.TelemetryServiceServicer):
                 status=telemetry_pb2.INGEST_STATUS_CODE_VERSION_MISMATCH,
                 ack_sequence_id = 0,
                 error_message = f'Error: unsupported schema version: {request.schema_version}. Expected schema version: {EXPECTED_SCHEMA_VERSION}',
-                kill_process_uids = [],
+                kill_commands = [],
             )
 
         if request.dropped_events_count > 0: # Если очередь событий переполнена, пишем предупреждение в логи
             logging.warning(f'Host {request.host_id} lost {request.dropped_events_count} bucause of buffer overflow')
 
         alerts = []
-        kill_process_uids = []
+        kill_commands = []
         max_seq = 0
         for event in request.events: # Ищем максимальный sequense_id, чтобы в ответе указать, до какого ивента мы все обработали
             node = proto_to_node(event)
@@ -73,7 +73,7 @@ class TelemetryServer(telemetry_pb2_grpc.TelemetryServiceServicer):
         if alerts:
             with open("alerts.jsonl", "a", encoding="utf-8") as f:
                 for alert in alerts:
-                    kill_process_uids.append(alert.process.guid)
+                    kill_commands.append(telemetry_pb2.KillCommand(pid=alert.process.pid, process_uid=alert.process.guid)) 
 
                     f.write(json.dumps(alert.to_dict()) + "\n")
 
@@ -88,7 +88,7 @@ class TelemetryServer(telemetry_pb2_grpc.TelemetryServiceServicer):
             status=telemetry_pb2.INGEST_STATUS_CODE_OK,
             ack_sequence_id = max_seq,
             error_message = "",
-            kill_process_uids = kill_process_uids,
+            kill_commands=kill_commands,
         )
 
 

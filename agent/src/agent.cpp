@@ -9,12 +9,19 @@
 #include <string>
 #include <vector>
 #include <chrono>
-#include <csignal>
+#include <limits>
 
 #ifdef _WIN32
     #include "windows_collector.hpp"
+    #include <windows.h>
+    #include <process.h>
 #elif defined(__linux__)
     #include "linux_collector.hpp"
+    #include <csignal>
+    #include <unistd.h>
+    #include <sys/types.h>
+    #include <csignal>
+    #include <cerrno>
 #endif
 
 void network_consumer_thread(BoundedEventQueue& queue, std::string server_address, std::atomic<bool>& is_running) {
@@ -49,26 +56,13 @@ void network_consumer_thread(BoundedEventQueue& queue, std::string server_addres
 
         grpc::Status status = stub->SendTelemetry(&context, batch, &response);
         if (status.ok()) {
-            for (const auto& uid : response.kill_process_uids()) {
-                size_t first_dash = uid.find('-');
-                size_t second_dash = uid.find('-', first_dash + 1);
-
-                if (first_dash == std::string::npos || second_dash == std::string::npos || second_dash <= first_dash + 1) {
-                    continue; // Невалидный формат, пропускаем без паники
-                }
-                std::string pid_str = uid.substr(first_dash + 1, second_dash - first_dash - 1);
-
-                int pid = 0;
-
-                try {
-                    pid = std::stoi(pid_str);
-                } catch (...) {
-                    continue; // Если не число — безопасно пропускаем
-                }
-
-                if (pid <= 1 || pid == getpid()) continue;
+            for (const auto& cmd : response.kill_commands()) {
+                uint32_t pid = cmd.pid();
+                const std::string& uid = cmd.process_uid();
 
             #ifdef _WIN32
+                DWORD selfpid = GetCurrentProcessId();
+                if (pid <= 4 || pid == selfpid) continue;
                 HANDLE hProcess = OpenProcess(PROCESS_TERMINATE, FALSE, pid);
                 if (hProcess != NULL) {
                     if (TerminateProcess(hProcess, 1)) {
@@ -78,6 +72,8 @@ void network_consumer_thread(BoundedEventQueue& queue, std::string server_addres
                 }
 
             #elif defined(__linux__)
+                if (pid > static_cast<uint32_t>(std::numeric_limits<pid_t>::max())) continue;
+                if (pid <= 1 || pid == getpid()) continue;
                 if (kill(pid, SIGKILL) == 0) {
                     std::cout << "[ACTIVE RESPONSE] Successfully terminated process PID: " << pid << "!\n";
                 } else {

@@ -9,6 +9,16 @@ class ProcessTree:
         self.orphans: dict[str, list[ProcessNode]] = {}
 
     def add_process(self, node:ProcessNode):
+
+        existing = self.nodes.get(node.guid)
+
+        if existing:
+            existing.image = node.image
+            existing.command_line = node.command_line
+            existing.timestamp = node.timestamp
+            existing.user = node.user
+            return
+
         self.nodes[node.guid] = node
         if node.parent_guid:
             if node.parent_guid in self.nodes:        

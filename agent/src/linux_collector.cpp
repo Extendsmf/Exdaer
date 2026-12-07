@@ -223,7 +223,19 @@ LinuxProcessCollector::enrich_process_from_procfs(pid_t pid) {
 }
 
 void LinuxProcessCollector::parse_proc_event(BoundedEventQueue& queue) {
-    const ssize_t len = recv(sock_fd_, buffer_, sizeof(buffer_), 0);
+
+    iovec iov{};
+    iov.iov_base = buffer_;
+    iov.iov_len = sizeof(buffer_);
+
+    msghdr msg{};
+    msg.msg_iov = &iov;
+    msg.msg_iovlen = 1;
+
+    
+    const ssize_t len = recvmsg(sock_fd_, &msg, 0);
+
+
 
     if (len < 0) {
         if (errno == ENOBUFS) {
@@ -234,7 +246,12 @@ void LinuxProcessCollector::parse_proc_event(BoundedEventQueue& queue) {
         return;
     }
 
-    if (len == 0) {
+    if (msg.msg_flags & MSG_TRUNC) {
+        // Datagram was larger than the receive buffer.
+        return;
+    }
+
+    if (len < static_cast<ssize_t>(sizeof(nlmsghdr))) {
         return;
     }
 
@@ -247,9 +264,11 @@ void LinuxProcessCollector::parse_proc_event(BoundedEventQueue& queue) {
         }
 
         auto* cn_hdr = reinterpret_cast<cn_msg*>(NLMSG_DATA(nl_hdr));
+        auto available = nl_hdr->nlmsg_len - NLMSG_HDRLEN - sizeof(cn_msg);
         if (cn_hdr->id.idx == CN_IDX_PROC &&
             cn_hdr->id.val == CN_VAL_PROC &&
-            cn_hdr->len >= sizeof(proc_event)) {
+            cn_hdr->len  >= sizeof(proc_event) &&
+            cn_hdr->len <= available) {
 
             auto* proc_ev = reinterpret_cast<proc_event*>(cn_hdr->data);
             if (proc_ev->what == PROC_EVENT_EXEC) {

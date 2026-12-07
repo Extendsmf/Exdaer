@@ -38,6 +38,9 @@ class OfficeSpawnShellRule(BaseRule):
 def extract_and_decode_powershell(command_line: str) -> str | None:
     pattern = re.compile(r"-(?:encodedcommand|enc|e)\b\s+([A-Za-z0-9+/=]+)" , re.IGNORECASE)
     match = pattern.search(command_line)
+
+    if not match: return None
+
     raw_b64 = match.group(1)
     if len(raw_b64) > 100_000:
         return None

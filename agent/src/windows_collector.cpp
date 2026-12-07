@@ -8,9 +8,13 @@
 
 std::string WindowsProcessCollector::wide_to_utf8(const wchar_t* wstr) {
     if (!wstr) return "";
-    int size_needed = WideCharToMultiByte(CP_UTF8, 0, wstr, -1, NULL, 0, NULL, NULL);
-    std::string str(size_needed - 1, 0);
-    WideCharToMultiByte(CP_UTF8, 0, wstr, -1, &str[0], size_needed, NULL, NULL);
+    int size_needed = WideCharToMultiByte(CP_UTF8, 0, wstr, wcslen(wstr), NULL, 0, NULL, NULL);
+
+    if (size_needed <= 0) return "";
+
+    std::string str(size_needed, 0);
+    WideCharToMultiByte(CP_UTF8, 0, wstr, wcslen(wstr), &str[0], size_needed, NULL, NULL);
+
     return str;
 }
 
@@ -48,7 +52,9 @@ void WindowsProcessCollector::ParseEvent(EVT_HANDLE hEvent) {
                     } else if (name == "CommandLine") {
                         event.mutable_bin_data()->set_command_line(value);
                     } else if (name == "ProcessId") {
-                        event.mutable_all_ids()->set_pid(std::stoul(value));
+                        try {
+                            event.mutable_all_ids()->set_pid(std::stoul(value));
+                        } catch (...) {continue;}
                     }
                 }
 
@@ -110,10 +116,17 @@ void WindowsProcessCollector::start(BoundedEventQueue& queue, std::atomic<bool>&
     while (is_running.load()) {
         std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
+
+    if (subscription_handle_) {
+        EvtClose(subscription_handle_);
+        subscription_handle_ = NULL;
+    }
 }
 
 WindowsProcessCollector::~WindowsProcessCollector() {
     if (subscription_handle_) {
         EvtClose(subscription_handle_);
+        subscription_handle_ = NULL;
+
     }
 }

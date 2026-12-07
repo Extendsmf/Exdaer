@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
-#include <sys/types.h>
+#include <linux/netlink.h>
 
 #include "bounded_queue.hpp"
 
@@ -25,9 +25,8 @@ public:
 
 private:
     int sock_fd_{-1};
-    uint8_t buffer_[4096]{};
+    alignas(nlmsghdr) uint8_t buffer_[4096]{};    
     std::atomic<uint64_t> seq_counter_{0};
-
     bool init_netlink();
     std::string get_process_image(pid_t pid);
     std::string get_process_cmdline(pid_t pid);

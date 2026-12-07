@@ -4,6 +4,8 @@ __pycache__/
 *.pyc
 
 # C++ Build Artifacts
+build/
+agent/build/
 agent/agent
 *.o
 *.so
@@ -15,3 +17,10 @@ server/alerts.jsonl
 # IDE
 .vscode/
 .idea/
+
+#windows
+*.exe
+*.pdb
+*.obj
+*.lib
+*.dll

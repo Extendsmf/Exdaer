@@ -51,6 +51,9 @@ extern BinaryDataDefaultTypeInternal _BinaryData_default_instance_;
 class IngestResponse;
 struct IngestResponseDefaultTypeInternal;
 extern IngestResponseDefaultTypeInternal _IngestResponse_default_instance_;
+class KillCommand;
+struct KillCommandDefaultTypeInternal;
+extern KillCommandDefaultTypeInternal _KillCommand_default_instance_;
 class ProcIds;
 struct ProcIdsDefaultTypeInternal;
 extern ProcIdsDefaultTypeInternal _ProcIds_default_instance_;
@@ -66,6 +69,7 @@ extern UserContextDefaultTypeInternal _UserContext_default_instance_;
 PROTOBUF_NAMESPACE_OPEN
 template<> ::BinaryData* Arena::CreateMaybeMessage<::BinaryData>(Arena*);
 template<> ::IngestResponse* Arena::CreateMaybeMessage<::IngestResponse>(Arena*);
+template<> ::KillCommand* Arena::CreateMaybeMessage<::KillCommand>(Arena*);
 template<> ::ProcIds* Arena::CreateMaybeMessage<::ProcIds>(Arena*);
 template<> ::ProcessEvent* Arena::CreateMaybeMessage<::ProcessEvent>(Arena*);
 template<> ::TelemetryBatch* Arena::CreateMaybeMessage<::TelemetryBatch>(Arena*);
@@ -319,6 +323,170 @@ class ProcIds final :
 };
 // -------------------------------------------------------------------
 
+class KillCommand final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:KillCommand) */ {
+ public:
+  inline KillCommand() : KillCommand(nullptr) {}
+  ~KillCommand() override;
+  explicit PROTOBUF_CONSTEXPR KillCommand(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  KillCommand(const KillCommand& from);
+  KillCommand(KillCommand&& from) noexcept
+    : KillCommand() {
+    *this = ::std::move(from);
+  }
+
+  inline KillCommand& operator=(const KillCommand& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KillCommand& operator=(KillCommand&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KillCommand& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const KillCommand* internal_default_instance() {
+    return reinterpret_cast<const KillCommand*>(
+               &_KillCommand_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    1;
+
+  friend void swap(KillCommand& a, KillCommand& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(KillCommand* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KillCommand* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KillCommand* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<KillCommand>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const KillCommand& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const KillCommand& from) {
+    KillCommand::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(KillCommand* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "KillCommand";
+  }
+  protected:
+  explicit KillCommand(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kProcessUidFieldNumber = 2,
+    kPidFieldNumber = 1,
+  };
+  // string process_uid = 2;
+  void clear_process_uid();
+  const std::string& process_uid() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_process_uid(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_process_uid();
+  PROTOBUF_NODISCARD std::string* release_process_uid();
+  void set_allocated_process_uid(std::string* process_uid);
+  private:
+  const std::string& _internal_process_uid() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_process_uid(const std::string& value);
+  std::string* _internal_mutable_process_uid();
+  public:
+
+  // uint32 pid = 1;
+  void clear_pid();
+  uint32_t pid() const;
+  void set_pid(uint32_t value);
+  private:
+  uint32_t _internal_pid() const;
+  void _internal_set_pid(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:KillCommand)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr process_uid_;
+    uint32_t pid_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_telemetry_2eproto;
+};
+// -------------------------------------------------------------------
+
 class BinaryData final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:BinaryData) */ {
  public:
@@ -367,7 +535,7 @@ class BinaryData final :
                &_BinaryData_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    1;
+    2;
 
   friend void swap(BinaryData& a, BinaryData& b) {
     a.Swap(&b);
@@ -568,7 +736,7 @@ class UserContext final :
                &_UserContext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    2;
+    3;
 
   friend void swap(UserContext& a, UserContext& b) {
     a.Swap(&b);
@@ -748,7 +916,7 @@ class ProcessEvent final :
                &_ProcessEvent_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    4;
 
   friend void swap(ProcessEvent& a, ProcessEvent& b) {
     a.Swap(&b);
@@ -978,7 +1146,7 @@ class TelemetryBatch final :
                &_TelemetryBatch_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(TelemetryBatch& a, TelemetryBatch& b) {
     a.Swap(&b);
@@ -1178,7 +1346,7 @@ class IngestResponse final :
                &_IngestResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    6;
 
   friend void swap(IngestResponse& a, IngestResponse& b) {
     a.Swap(&b);
@@ -1251,34 +1419,28 @@ class IngestResponse final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kKillProcessUidsFieldNumber = 4,
+    kKillCommandsFieldNumber = 4,
     kErrorMessageFieldNumber = 3,
     kAckSequenceIdFieldNumber = 2,
     kStatusFieldNumber = 1,
   };
-  // repeated string kill_process_uids = 4;
-  int kill_process_uids_size() const;
+  // repeated .KillCommand kill_commands = 4;
+  int kill_commands_size() const;
   private:
-  int _internal_kill_process_uids_size() const;
+  int _internal_kill_commands_size() const;
   public:
-  void clear_kill_process_uids();
-  const std::string& kill_process_uids(int index) const;
-  std::string* mutable_kill_process_uids(int index);
-  void set_kill_process_uids(int index, const std::string& value);
-  void set_kill_process_uids(int index, std::string&& value);
-  void set_kill_process_uids(int index, const char* value);
-  void set_kill_process_uids(int index, const char* value, size_t size);
-  std::string* add_kill_process_uids();
-  void add_kill_process_uids(const std::string& value);
-  void add_kill_process_uids(std::string&& value);
-  void add_kill_process_uids(const char* value);
-  void add_kill_process_uids(const char* value, size_t size);
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& kill_process_uids() const;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_kill_process_uids();
+  void clear_kill_commands();
+  ::KillCommand* mutable_kill_commands(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::KillCommand >*
+      mutable_kill_commands();
   private:
-  const std::string& _internal_kill_process_uids(int index) const;
-  std::string* _internal_add_kill_process_uids();
+  const ::KillCommand& _internal_kill_commands(int index) const;
+  ::KillCommand* _internal_add_kill_commands();
   public:
+  const ::KillCommand& kill_commands(int index) const;
+  ::KillCommand* add_kill_commands();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::KillCommand >&
+      kill_commands() const;
 
   // string error_message = 3;
   void clear_error_message();
@@ -1320,7 +1482,7 @@ class IngestResponse final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> kill_process_uids_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::KillCommand > kill_commands_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr error_message_;
     int64_t ack_sequence_id_;
     int status_;
@@ -1478,6 +1640,80 @@ inline void ProcIds::_internal_set_ppid(uint32_t value) {
 inline void ProcIds::set_ppid(uint32_t value) {
   _internal_set_ppid(value);
   // @@protoc_insertion_point(field_set:ProcIds.ppid)
+}
+
+// -------------------------------------------------------------------
+
+// KillCommand
+
+// uint32 pid = 1;
+inline void KillCommand::clear_pid() {
+  _impl_.pid_ = 0u;
+}
+inline uint32_t KillCommand::_internal_pid() const {
+  return _impl_.pid_;
+}
+inline uint32_t KillCommand::pid() const {
+  // @@protoc_insertion_point(field_get:KillCommand.pid)
+  return _internal_pid();
+}
+inline void KillCommand::_internal_set_pid(uint32_t value) {
+  
+  _impl_.pid_ = value;
+}
+inline void KillCommand::set_pid(uint32_t value) {
+  _internal_set_pid(value);
+  // @@protoc_insertion_point(field_set:KillCommand.pid)
+}
+
+// string process_uid = 2;
+inline void KillCommand::clear_process_uid() {
+  _impl_.process_uid_.ClearToEmpty();
+}
+inline const std::string& KillCommand::process_uid() const {
+  // @@protoc_insertion_point(field_get:KillCommand.process_uid)
+  return _internal_process_uid();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void KillCommand::set_process_uid(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.process_uid_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:KillCommand.process_uid)
+}
+inline std::string* KillCommand::mutable_process_uid() {
+  std::string* _s = _internal_mutable_process_uid();
+  // @@protoc_insertion_point(field_mutable:KillCommand.process_uid)
+  return _s;
+}
+inline const std::string& KillCommand::_internal_process_uid() const {
+  return _impl_.process_uid_.Get();
+}
+inline void KillCommand::_internal_set_process_uid(const std::string& value) {
+  
+  _impl_.process_uid_.Set(value, GetArenaForAllocation());
+}
+inline std::string* KillCommand::_internal_mutable_process_uid() {
+  
+  return _impl_.process_uid_.Mutable(GetArenaForAllocation());
+}
+inline std::string* KillCommand::release_process_uid() {
+  // @@protoc_insertion_point(field_release:KillCommand.process_uid)
+  return _impl_.process_uid_.Release();
+}
+inline void KillCommand::set_allocated_process_uid(std::string* process_uid) {
+  if (process_uid != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.process_uid_.SetAllocated(process_uid, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.process_uid_.IsDefault()) {
+    _impl_.process_uid_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:KillCommand.process_uid)
 }
 
 // -------------------------------------------------------------------
@@ -2400,84 +2636,51 @@ inline void IngestResponse::set_allocated_error_message(std::string* error_messa
   // @@protoc_insertion_point(field_set_allocated:IngestResponse.error_message)
 }
 
-// repeated string kill_process_uids = 4;
-inline int IngestResponse::_internal_kill_process_uids_size() const {
-  return _impl_.kill_process_uids_.size();
+// repeated .KillCommand kill_commands = 4;
+inline int IngestResponse::_internal_kill_commands_size() const {
+  return _impl_.kill_commands_.size();
 }
-inline int IngestResponse::kill_process_uids_size() const {
-  return _internal_kill_process_uids_size();
+inline int IngestResponse::kill_commands_size() const {
+  return _internal_kill_commands_size();
 }
-inline void IngestResponse::clear_kill_process_uids() {
-  _impl_.kill_process_uids_.Clear();
+inline void IngestResponse::clear_kill_commands() {
+  _impl_.kill_commands_.Clear();
 }
-inline std::string* IngestResponse::add_kill_process_uids() {
-  std::string* _s = _internal_add_kill_process_uids();
-  // @@protoc_insertion_point(field_add_mutable:IngestResponse.kill_process_uids)
-  return _s;
+inline ::KillCommand* IngestResponse::mutable_kill_commands(int index) {
+  // @@protoc_insertion_point(field_mutable:IngestResponse.kill_commands)
+  return _impl_.kill_commands_.Mutable(index);
 }
-inline const std::string& IngestResponse::_internal_kill_process_uids(int index) const {
-  return _impl_.kill_process_uids_.Get(index);
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::KillCommand >*
+IngestResponse::mutable_kill_commands() {
+  // @@protoc_insertion_point(field_mutable_list:IngestResponse.kill_commands)
+  return &_impl_.kill_commands_;
 }
-inline const std::string& IngestResponse::kill_process_uids(int index) const {
-  // @@protoc_insertion_point(field_get:IngestResponse.kill_process_uids)
-  return _internal_kill_process_uids(index);
+inline const ::KillCommand& IngestResponse::_internal_kill_commands(int index) const {
+  return _impl_.kill_commands_.Get(index);
 }
-inline std::string* IngestResponse::mutable_kill_process_uids(int index) {
-  // @@protoc_insertion_point(field_mutable:IngestResponse.kill_process_uids)
-  return _impl_.kill_process_uids_.Mutable(index);
+inline const ::KillCommand& IngestResponse::kill_commands(int index) const {
+  // @@protoc_insertion_point(field_get:IngestResponse.kill_commands)
+  return _internal_kill_commands(index);
 }
-inline void IngestResponse::set_kill_process_uids(int index, const std::string& value) {
-  _impl_.kill_process_uids_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set:IngestResponse.kill_process_uids)
+inline ::KillCommand* IngestResponse::_internal_add_kill_commands() {
+  return _impl_.kill_commands_.Add();
 }
-inline void IngestResponse::set_kill_process_uids(int index, std::string&& value) {
-  _impl_.kill_process_uids_.Mutable(index)->assign(std::move(value));
-  // @@protoc_insertion_point(field_set:IngestResponse.kill_process_uids)
+inline ::KillCommand* IngestResponse::add_kill_commands() {
+  ::KillCommand* _add = _internal_add_kill_commands();
+  // @@protoc_insertion_point(field_add:IngestResponse.kill_commands)
+  return _add;
 }
-inline void IngestResponse::set_kill_process_uids(int index, const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.kill_process_uids_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set_char:IngestResponse.kill_process_uids)
-}
-inline void IngestResponse::set_kill_process_uids(int index, const char* value, size_t size) {
-  _impl_.kill_process_uids_.Mutable(index)->assign(
-    reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:IngestResponse.kill_process_uids)
-}
-inline std::string* IngestResponse::_internal_add_kill_process_uids() {
-  return _impl_.kill_process_uids_.Add();
-}
-inline void IngestResponse::add_kill_process_uids(const std::string& value) {
-  _impl_.kill_process_uids_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add:IngestResponse.kill_process_uids)
-}
-inline void IngestResponse::add_kill_process_uids(std::string&& value) {
-  _impl_.kill_process_uids_.Add(std::move(value));
-  // @@protoc_insertion_point(field_add:IngestResponse.kill_process_uids)
-}
-inline void IngestResponse::add_kill_process_uids(const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.kill_process_uids_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add_char:IngestResponse.kill_process_uids)
-}
-inline void IngestResponse::add_kill_process_uids(const char* value, size_t size) {
-  _impl_.kill_process_uids_.Add()->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_add_pointer:IngestResponse.kill_process_uids)
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
-IngestResponse::kill_process_uids() const {
-  // @@protoc_insertion_point(field_list:IngestResponse.kill_process_uids)
-  return _impl_.kill_process_uids_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
-IngestResponse::mutable_kill_process_uids() {
-  // @@protoc_insertion_point(field_mutable_list:IngestResponse.kill_process_uids)
-  return &_impl_.kill_process_uids_;
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::KillCommand >&
+IngestResponse::kill_commands() const {
+  // @@protoc_insertion_point(field_list:IngestResponse.kill_commands)
+  return _impl_.kill_commands_;
 }
 
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

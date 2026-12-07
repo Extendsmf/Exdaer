@@ -36,6 +36,20 @@ struct ProcIdsDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ProcIdsDefaultTypeInternal _ProcIds_default_instance_;
+PROTOBUF_CONSTEXPR KillCommand::KillCommand(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.process_uid_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.pid_)*/0u
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct KillCommandDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KillCommandDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KillCommandDefaultTypeInternal() {}
+  union {
+    KillCommand _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KillCommandDefaultTypeInternal _KillCommand_default_instance_;
 PROTOBUF_CONSTEXPR BinaryData::BinaryData(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.image_path_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
@@ -103,7 +117,7 @@ struct TelemetryBatchDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TelemetryBatchDefaultTypeInternal _TelemetryBatch_default_instance_;
 PROTOBUF_CONSTEXPR IngestResponse::IngestResponse(
     ::_pbi::ConstantInitialized): _impl_{
-    /*decltype(_impl_.kill_process_uids_)*/{}
+    /*decltype(_impl_.kill_commands_)*/{}
   , /*decltype(_impl_.error_message_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.ack_sequence_id_)*/int64_t{0}
   , /*decltype(_impl_.status_)*/0
@@ -117,7 +131,7 @@ struct IngestResponseDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 IngestResponseDefaultTypeInternal _IngestResponse_default_instance_;
-static ::_pb::Metadata file_level_metadata_telemetry_2eproto[6];
+static ::_pb::Metadata file_level_metadata_telemetry_2eproto[7];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_telemetry_2eproto[2];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_telemetry_2eproto = nullptr;
 
@@ -132,6 +146,14 @@ const uint32_t TableStruct_telemetry_2eproto::offsets[] PROTOBUF_SECTION_VARIABL
   PROTOBUF_FIELD_OFFSET(::ProcIds, _impl_.parent_process_uid_),
   PROTOBUF_FIELD_OFFSET(::ProcIds, _impl_.pid_),
   PROTOBUF_FIELD_OFFSET(::ProcIds, _impl_.ppid_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::KillCommand, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::KillCommand, _impl_.pid_),
+  PROTOBUF_FIELD_OFFSET(::KillCommand, _impl_.process_uid_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::BinaryData, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -182,19 +204,21 @@ const uint32_t TableStruct_telemetry_2eproto::offsets[] PROTOBUF_SECTION_VARIABL
   PROTOBUF_FIELD_OFFSET(::IngestResponse, _impl_.status_),
   PROTOBUF_FIELD_OFFSET(::IngestResponse, _impl_.ack_sequence_id_),
   PROTOBUF_FIELD_OFFSET(::IngestResponse, _impl_.error_message_),
-  PROTOBUF_FIELD_OFFSET(::IngestResponse, _impl_.kill_process_uids_),
+  PROTOBUF_FIELD_OFFSET(::IngestResponse, _impl_.kill_commands_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::ProcIds)},
-  { 10, -1, -1, sizeof(::BinaryData)},
-  { 20, -1, -1, sizeof(::UserContext)},
-  { 29, -1, -1, sizeof(::ProcessEvent)},
-  { 41, -1, -1, sizeof(::TelemetryBatch)},
-  { 51, -1, -1, sizeof(::IngestResponse)},
+  { 10, -1, -1, sizeof(::KillCommand)},
+  { 18, -1, -1, sizeof(::BinaryData)},
+  { 28, -1, -1, sizeof(::UserContext)},
+  { 37, -1, -1, sizeof(::ProcessEvent)},
+  { 49, -1, -1, sizeof(::TelemetryBatch)},
+  { 59, -1, -1, sizeof(::IngestResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::_ProcIds_default_instance_._instance,
+  &::_KillCommand_default_instance_._instance,
   &::_BinaryData_default_instance_._instance,
   &::_UserContext_default_instance_._instance,
   &::_ProcessEvent_default_instance_._instance,
@@ -205,38 +229,39 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_telemetry_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\017telemetry.proto\"U\n\007ProcIds\022\023\n\013process_"
   "uid\030\001 \001(\t\022\032\n\022parent_process_uid\030\002 \001(\t\022\013\n"
-  "\003pid\030\003 \001(\r\022\014\n\004ppid\030\004 \001(\r\"i\n\nBinaryData\022\022"
-  "\n\nimage_path\030\001 \001(\t\022\024\n\014command_line\030\002 \001(\t"
-  "\022!\n\031current_working_directory\030\003 \001(\t\022\016\n\006s"
-  "ha256\030\004 \001(\t\"9\n\013UserContext\022\020\n\010username\030\001"
-  " \001(\t\022\013\n\003sid\030\002 \001(\t\022\013\n\003uid\030\003 \001(\r\"\266\001\n\014Proce"
-  "ssEvent\022\023\n\013sequence_id\030\001 \001(\003\022\032\n\022timestam"
-  "p_epoch_ms\030\002 \001(\003\022\030\n\004type\030\003 \001(\0162\n.EventTy"
-  "pe\022\031\n\007all_ids\030\004 \001(\0132\010.ProcIds\022\035\n\010bin_dat"
-  "a\030\005 \001(\0132\013.BinaryData\022!\n\013usr_context\030\006 \001("
-  "\0132\014.UserContext\"v\n\016TelemetryBatch\022\017\n\007hos"
-  "t_id\030\001 \001(\t\022\026\n\016schema_version\030\002 \001(\t\022\034\n\024dr"
-  "opped_events_count\030\003 \001(\r\022\035\n\006events\030\004 \003(\013"
-  "2\r.ProcessEvent\"~\n\016IngestResponse\022!\n\006sta"
-  "tus\030\001 \001(\0162\021.IngestStatusCode\022\027\n\017ack_sequ"
-  "ence_id\030\002 \001(\003\022\025\n\rerror_message\030\003 \001(\t\022\031\n\021"
-  "kill_process_uids\030\004 \003(\t*j\n\tEventType\022\"\n\036"
-  "PROCESS_EVENT_TYPE_UNSPECIFIED\020\000\022\034\n\030PROC"
-  "ESS_EVENT_TYPE_START\020\001\022\033\n\027PROCESS_EVENT_"
-  "TYPE_STOP\020\002*\306\001\n\020IngestStatusCode\022\"\n\036INGE"
-  "ST_STATUS_CODE_UNSPECIFIED\020\000\022\031\n\025INGEST_S"
-  "TATUS_CODE_OK\020\001\022\'\n#INGEST_STATUS_CODE_VE"
-  "RSION_MISMATCH\020\002\022#\n\037INGEST_STATUS_CODE_R"
-  "ATE_LIMITED\020\003\022%\n!INGEST_STATUS_CODE_INTE"
-  "RNAL_ERROR\020\0042E\n\020TelemetryService\0221\n\rSend"
-  "Telemetry\022\017.TelemetryBatch\032\017.IngestRespo"
-  "nseb\006proto3"
+  "\003pid\030\003 \001(\r\022\014\n\004ppid\030\004 \001(\r\"/\n\013KillCommand\022"
+  "\013\n\003pid\030\001 \001(\r\022\023\n\013process_uid\030\002 \001(\t\"i\n\nBin"
+  "aryData\022\022\n\nimage_path\030\001 \001(\t\022\024\n\014command_l"
+  "ine\030\002 \001(\t\022!\n\031current_working_directory\030\003"
+  " \001(\t\022\016\n\006sha256\030\004 \001(\t\"9\n\013UserContext\022\020\n\010u"
+  "sername\030\001 \001(\t\022\013\n\003sid\030\002 \001(\t\022\013\n\003uid\030\003 \001(\r\""
+  "\266\001\n\014ProcessEvent\022\023\n\013sequence_id\030\001 \001(\003\022\032\n"
+  "\022timestamp_epoch_ms\030\002 \001(\003\022\030\n\004type\030\003 \001(\0162"
+  "\n.EventType\022\031\n\007all_ids\030\004 \001(\0132\010.ProcIds\022\035"
+  "\n\010bin_data\030\005 \001(\0132\013.BinaryData\022!\n\013usr_con"
+  "text\030\006 \001(\0132\014.UserContext\"v\n\016TelemetryBat"
+  "ch\022\017\n\007host_id\030\001 \001(\t\022\026\n\016schema_version\030\002 "
+  "\001(\t\022\034\n\024dropped_events_count\030\003 \001(\r\022\035\n\006eve"
+  "nts\030\004 \003(\0132\r.ProcessEvent\"\210\001\n\016IngestRespo"
+  "nse\022!\n\006status\030\001 \001(\0162\021.IngestStatusCode\022\027"
+  "\n\017ack_sequence_id\030\002 \001(\003\022\025\n\rerror_message"
+  "\030\003 \001(\t\022#\n\rkill_commands\030\004 \003(\0132\014.KillComm"
+  "and*j\n\tEventType\022\"\n\036PROCESS_EVENT_TYPE_U"
+  "NSPECIFIED\020\000\022\034\n\030PROCESS_EVENT_TYPE_START"
+  "\020\001\022\033\n\027PROCESS_EVENT_TYPE_STOP\020\002*\306\001\n\020Inge"
+  "stStatusCode\022\"\n\036INGEST_STATUS_CODE_UNSPE"
+  "CIFIED\020\000\022\031\n\025INGEST_STATUS_CODE_OK\020\001\022\'\n#I"
+  "NGEST_STATUS_CODE_VERSION_MISMATCH\020\002\022#\n\037"
+  "INGEST_STATUS_CODE_RATE_LIMITED\020\003\022%\n!ING"
+  "EST_STATUS_CODE_INTERNAL_ERROR\020\0042E\n\020Tele"
+  "metryService\0221\n\rSendTelemetry\022\017.Telemetr"
+  "yBatch\032\017.IngestResponseb\006proto3"
   ;
 static ::_pbi::once_flag descriptor_table_telemetry_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_telemetry_2eproto = {
-    false, false, 1091, descriptor_table_protodef_telemetry_2eproto,
+    false, false, 1151, descriptor_table_protodef_telemetry_2eproto,
     "telemetry.proto",
-    &descriptor_table_telemetry_2eproto_once, nullptr, 0, 6,
+    &descriptor_table_telemetry_2eproto_once, nullptr, 0, 7,
     schemas, file_default_instances, TableStruct_telemetry_2eproto::offsets,
     file_level_metadata_telemetry_2eproto, file_level_enum_descriptors_telemetry_2eproto,
     file_level_service_descriptors_telemetry_2eproto,
@@ -595,6 +620,236 @@ void ProcIds::InternalSwap(ProcIds* other) {
 
 // ===================================================================
 
+class KillCommand::_Internal {
+ public:
+};
+
+KillCommand::KillCommand(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:KillCommand)
+}
+KillCommand::KillCommand(const KillCommand& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  KillCommand* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.process_uid_){}
+    , decltype(_impl_.pid_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.process_uid_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.process_uid_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_process_uid().empty()) {
+    _this->_impl_.process_uid_.Set(from._internal_process_uid(), 
+      _this->GetArenaForAllocation());
+  }
+  _this->_impl_.pid_ = from._impl_.pid_;
+  // @@protoc_insertion_point(copy_constructor:KillCommand)
+}
+
+inline void KillCommand::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.process_uid_){}
+    , decltype(_impl_.pid_){0u}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.process_uid_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.process_uid_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+KillCommand::~KillCommand() {
+  // @@protoc_insertion_point(destructor:KillCommand)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void KillCommand::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.process_uid_.Destroy();
+}
+
+void KillCommand::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void KillCommand::Clear() {
+// @@protoc_insertion_point(message_clear_start:KillCommand)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.process_uid_.ClearToEmpty();
+  _impl_.pid_ = 0u;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* KillCommand::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint32 pid = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.pid_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // string process_uid = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_process_uid();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "KillCommand.process_uid"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* KillCommand::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:KillCommand)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint32 pid = 1;
+  if (this->_internal_pid() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(1, this->_internal_pid(), target);
+  }
+
+  // string process_uid = 2;
+  if (!this->_internal_process_uid().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_process_uid().data(), static_cast<int>(this->_internal_process_uid().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "KillCommand.process_uid");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_process_uid(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:KillCommand)
+  return target;
+}
+
+size_t KillCommand::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:KillCommand)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string process_uid = 2;
+  if (!this->_internal_process_uid().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_process_uid());
+  }
+
+  // uint32 pid = 1;
+  if (this->_internal_pid() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_pid());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData KillCommand::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    KillCommand::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*KillCommand::GetClassData() const { return &_class_data_; }
+
+
+void KillCommand::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<KillCommand*>(&to_msg);
+  auto& from = static_cast<const KillCommand&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:KillCommand)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_process_uid().empty()) {
+    _this->_internal_set_process_uid(from._internal_process_uid());
+  }
+  if (from._internal_pid() != 0) {
+    _this->_internal_set_pid(from._internal_pid());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void KillCommand::CopyFrom(const KillCommand& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:KillCommand)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool KillCommand::IsInitialized() const {
+  return true;
+}
+
+void KillCommand::InternalSwap(KillCommand* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.process_uid_, lhs_arena,
+      &other->_impl_.process_uid_, rhs_arena
+  );
+  swap(_impl_.pid_, other->_impl_.pid_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata KillCommand::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
+      file_level_metadata_telemetry_2eproto[1]);
+}
+
+// ===================================================================
+
 class BinaryData::_Internal {
  public:
 };
@@ -943,7 +1198,7 @@ void BinaryData::InternalSwap(BinaryData* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata BinaryData::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
-      file_level_metadata_telemetry_2eproto[1]);
+      file_level_metadata_telemetry_2eproto[2]);
 }
 
 // ===================================================================
@@ -1223,7 +1478,7 @@ void UserContext::InternalSwap(UserContext* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata UserContext::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
-      file_level_metadata_telemetry_2eproto[2]);
+      file_level_metadata_telemetry_2eproto[3]);
 }
 
 // ===================================================================
@@ -1584,7 +1839,7 @@ void ProcessEvent::InternalSwap(ProcessEvent* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ProcessEvent::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
-      file_level_metadata_telemetry_2eproto[3]);
+      file_level_metadata_telemetry_2eproto[4]);
 }
 
 // ===================================================================
@@ -1898,7 +2153,7 @@ void TelemetryBatch::InternalSwap(TelemetryBatch* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TelemetryBatch::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
-      file_level_metadata_telemetry_2eproto[4]);
+      file_level_metadata_telemetry_2eproto[5]);
 }
 
 // ===================================================================
@@ -1917,7 +2172,7 @@ IngestResponse::IngestResponse(const IngestResponse& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   IngestResponse* const _this = this; (void)_this;
   new (&_impl_) Impl_{
-      decltype(_impl_.kill_process_uids_){from._impl_.kill_process_uids_}
+      decltype(_impl_.kill_commands_){from._impl_.kill_commands_}
     , decltype(_impl_.error_message_){}
     , decltype(_impl_.ack_sequence_id_){}
     , decltype(_impl_.status_){}
@@ -1943,7 +2198,7 @@ inline void IngestResponse::SharedCtor(
   (void)arena;
   (void)is_message_owned;
   new (&_impl_) Impl_{
-      decltype(_impl_.kill_process_uids_){arena}
+      decltype(_impl_.kill_commands_){arena}
     , decltype(_impl_.error_message_){}
     , decltype(_impl_.ack_sequence_id_){int64_t{0}}
     , decltype(_impl_.status_){0}
@@ -1966,7 +2221,7 @@ IngestResponse::~IngestResponse() {
 
 inline void IngestResponse::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
-  _impl_.kill_process_uids_.~RepeatedPtrField();
+  _impl_.kill_commands_.~RepeatedPtrField();
   _impl_.error_message_.Destroy();
 }
 
@@ -1980,7 +2235,7 @@ void IngestResponse::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  _impl_.kill_process_uids_.Clear();
+  _impl_.kill_commands_.Clear();
   _impl_.error_message_.ClearToEmpty();
   ::memset(&_impl_.ack_sequence_id_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&_impl_.status_) -
@@ -2021,16 +2276,14 @@ const char* IngestResponse::_InternalParse(const char* ptr, ::_pbi::ParseContext
         } else
           goto handle_unusual;
         continue;
-      // repeated string kill_process_uids = 4;
+      // repeated .KillCommand kill_commands = 4;
       case 4:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
           ptr -= 1;
           do {
             ptr += 1;
-            auto str = _internal_add_kill_process_uids();
-            ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+            ptr = ctx->ParseMessage(_internal_add_kill_commands(), ptr);
             CHK_(ptr);
-            CHK_(::_pbi::VerifyUTF8(str, "IngestResponse.kill_process_uids"));
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<34>(ptr));
         } else
@@ -2088,14 +2341,12 @@ uint8_t* IngestResponse::_InternalSerialize(
         3, this->_internal_error_message(), target);
   }
 
-  // repeated string kill_process_uids = 4;
-  for (int i = 0, n = this->_internal_kill_process_uids_size(); i < n; i++) {
-    const auto& s = this->_internal_kill_process_uids(i);
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      s.data(), static_cast<int>(s.length()),
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "IngestResponse.kill_process_uids");
-    target = stream->WriteString(4, s, target);
+  // repeated .KillCommand kill_commands = 4;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_kill_commands_size()); i < n; i++) {
+    const auto& repfield = this->_internal_kill_commands(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(4, repfield, repfield.GetCachedSize(), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -2114,12 +2365,11 @@ size_t IngestResponse::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // repeated string kill_process_uids = 4;
-  total_size += 1 *
-      ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(_impl_.kill_process_uids_.size());
-  for (int i = 0, n = _impl_.kill_process_uids_.size(); i < n; i++) {
-    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-      _impl_.kill_process_uids_.Get(i));
+  // repeated .KillCommand kill_commands = 4;
+  total_size += 1UL * this->_internal_kill_commands_size();
+  for (const auto& msg : this->_impl_.kill_commands_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
 
   // string error_message = 3;
@@ -2158,7 +2408,7 @@ void IngestResponse::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const :
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  _this->_impl_.kill_process_uids_.MergeFrom(from._impl_.kill_process_uids_);
+  _this->_impl_.kill_commands_.MergeFrom(from._impl_.kill_commands_);
   if (!from._internal_error_message().empty()) {
     _this->_internal_set_error_message(from._internal_error_message());
   }
@@ -2187,7 +2437,7 @@ void IngestResponse::InternalSwap(IngestResponse* other) {
   auto* lhs_arena = GetArenaForAllocation();
   auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  _impl_.kill_process_uids_.InternalSwap(&other->_impl_.kill_process_uids_);
+  _impl_.kill_commands_.InternalSwap(&other->_impl_.kill_commands_);
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
       &_impl_.error_message_, lhs_arena,
       &other->_impl_.error_message_, rhs_arena
@@ -2203,7 +2453,7 @@ void IngestResponse::InternalSwap(IngestResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata IngestResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_telemetry_2eproto_getter, &descriptor_table_telemetry_2eproto_once,
-      file_level_metadata_telemetry_2eproto[5]);
+      file_level_metadata_telemetry_2eproto[6]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -2211,6 +2461,10 @@ PROTOBUF_NAMESPACE_OPEN
 template<> PROTOBUF_NOINLINE ::ProcIds*
 Arena::CreateMaybeMessage< ::ProcIds >(Arena* arena) {
   return Arena::CreateMessageInternal< ::ProcIds >(arena);
+}
+template<> PROTOBUF_NOINLINE ::KillCommand*
+Arena::CreateMaybeMessage< ::KillCommand >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::KillCommand >(arena);
 }
 template<> PROTOBUF_NOINLINE ::BinaryData*
 Arena::CreateMaybeMessage< ::BinaryData >(Arena* arena) {
